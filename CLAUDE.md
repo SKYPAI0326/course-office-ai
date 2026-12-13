@@ -17,3 +17,8 @@
    - `<link rel="canonical">`（與 `og:url`）：必須指向 `https://skypai0326.github.io/course-office-ai/...`。
 4. **密碼關卡相容性**：若本課頁面採用頁內 inline SHA-256 + `sessionStorage` 關卡，因與 `skypai0326.github.io` 同源，維持既有實作即可正常運作。
 5. **大綱、教案與設計規範**：本課之課程大綱（`_outlines/`）與教案（`_lessons/office-ai/`）已隨拆倉一併遷入本倉庫，請以本倉為準；共用設計規範（`_規範/design-tokens.md`）與全站檢查工具（`docs/lint-page.py`）仍可從本機舊 `courses` 倉庫唯讀參考。
+
+## 內部教案與規劃文件位址（2026-12-14 公私分離）
+- 本課程講師教案（`_lessons/`）與內部品質關卡／規劃文件已於 `2026-12-14` 依公私分離原則遷入私有倉庫：
+  - https://github.com/SKYPAI0326/private-course-lessons/tree/main/course-office-ai
+- 公開倉僅保留學員講義頁面、公開資源與 `_outlines/` 大綱。
