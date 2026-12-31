@@ -663,7 +663,9 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 </div></figure><p data-kind="眉標">(01)</p><h2>情境：<em>整理得了結構，算不準總額</em></h2><p>你手上有一份格式很亂、有重複、有空值、還混了外幣的報帳清單要交出去。把它交給 AI，整理「結構」的能力其實很好——會統一格式、標出重複、標出空值、把外幣分開。<strong>但「加總」是數學，是 AI 的已知弱項。</strong></p><figure data-kind="示意"><div class="prac-box">
 <div class="prac-box-label">開始前與完成物</div>
 <div class="prac-box-text"><strong>起始狀態：</strong>已登入任一文字型 AI、可開啟試算表，並已下載上方「12 列髒報帳明細」。全程保留 [R01–R12] 來源編號。<br/><br/><strong>完成物：</strong>一份保留原值、標出重複／空白／外幣的乾淨表格，以及一個由試算表公式算出的台幣總額。</div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>重點提醒</p></section><section data-kind="重點"><p>總額算錯直接影響報帳金額對不對，這比週報微誇大更容易被財務打回票。下一節先看要盯的兩件事，再跟著示範真跑一次。</p></section></section><p data-kind="眉標">(02)</p><h2>核心要點：<em>結構信它、數學不信它</em></h2><p>表格任務的分工是固定的：</p><section data-kind="步驟" data-label="1"><h3>結構交給 AI：統一格式、標問題</h3><p>統一日期／金額格式、標出疑似重複、標出空值、把外幣獨立標示——這些是「整理」，AI 做得又快又好。</p></section><section data-kind="步驟" data-label="2"><h3>加總不信它：AI 是猜下一個字，不是計算機</h3><p>同一份資料問兩次，AI 可能給兩個不同的總額。凡是要「算」的，一律不信它的答案。</p></section><section data-kind="步驟" data-label="3"><h3>自己驗：把算的工作交給計算機</h3><p>乾淨表格貼進 Google 試算表，用 =SUM(範圍) 自己加；去不去重也是你的判斷，不是 AI 該自己決定的事。</p></section><p data-kind="眉標">(03)</p><h2>範例演練：<em>一份髒報帳明細真跑</em></h2><p>下面用一份故意做髒的報帳明細真跑，你會看到一件事：整理它都對，<strong>加總卻可能錯、而且每次不一樣</strong>（本頁示範以 Gemini 免費版實測）。跟著下面逐步操作：</p><figure data-kind="示意"><div class="demo-flow">
+</div></figure><section data-kind="重點"><p>重點提醒
+總額算錯直接影響報帳金額對不對，這比週報微誇大更容易被財務打回票。下一節先看要盯的兩件事，再跟著示範真跑一次。
+</p></section><p data-kind="眉標">(02)</p><h2>核心要點：<em>結構信它、數學不信它</em></h2><p>表格任務的分工是固定的：</p><section data-kind="步驟" data-label="1"><h3>結構交給 AI：統一格式、標問題</h3><p>統一日期／金額格式、標出疑似重複、標出空值、把外幣獨立標示——這些是「整理」，AI 做得又快又好。</p></section><section data-kind="步驟" data-label="2"><h3>加總不信它：AI 是猜下一個字，不是計算機</h3><p>同一份資料問兩次，AI 可能給兩個不同的總額。凡是要「算」的，一律不信它的答案。</p></section><section data-kind="步驟" data-label="3"><h3>自己驗：把算的工作交給計算機</h3><p>乾淨表格貼進 Google 試算表，用 =SUM(範圍) 自己加；去不去重也是你的判斷，不是 AI 該自己決定的事。</p></section><p data-kind="眉標">(03)</p><h2>範例演練：<em>一份髒報帳明細真跑</em></h2><p>下面用一份故意做髒的報帳明細真跑，你會看到一件事：整理它都對，<strong>加總卻可能錯、而且每次不一樣</strong>（本頁示範以 Gemini 免費版實測）。跟著下面逐步操作：</p><figure data-kind="示意"><div class="demo-flow">
 <div class="demo-flow-label">教師示範 · 一份髒報帳明細真跑</div>
 <div class="demo-step">
 <div class="demo-step-title">① 隨便問：丟給它整理＋加總</div>
@@ -813,7 +815,9 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="error-bad"><div class="error-tag tag-bad">X 弱指令</div><div class="error-text">把這段話做成表格</div></div>
 <div class="error-good"><div class="error-tag tag-good">OK 控制版</div><div class="error-text">轉表格，欄位固定為 姓名／部門／需求，文字沒提到的填 [空白]、不准自己補或新增欄位：[貼上文字]</div></div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>重點提醒</p></section><section data-kind="重點"><p>表格的弱指令代價是「<strong>看起來整齊、但總額悄悄錯</strong>」。把「別算總額、不改值、標問題」寫進去，數學交給試算表。</p></section></section><p data-kind="眉標">(06)</p><h2>延伸應用：<em>帶走四份模板</em></h2><figure data-kind="示意"><div class="output-box">
+</div></figure><section data-kind="重點"><p>重點提醒
+表格的弱指令代價是「<strong>看起來整齊、但總額悄悄錯</strong>」。把「別算總額、不改值、標問題」寫進去，數學交給試算表。
+</p></section><p data-kind="眉標">(06)</p><h2>延伸應用：<em>帶走四份模板</em></h2><figure data-kind="示意"><div class="output-box">
 <div class="output-header">
 <span class="output-label">產出 3.2-A · 表格整理控制版</span>
 
@@ -864,7 +868,9 @@ A：[貼上]　B：[貼上]</div>
 - 不要自行新增我沒要的欄位
 文字：[貼上]</div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>重點提醒</p></section><section data-kind="重點"><p>四份模板：整理控制版＋驗加總＋名單比對＋文字轉表格。共同點——<strong>叫 AI 別算總額，總額你用 =SUM 驗。</strong></p></section></section><section data-kind="步驟" data-label="1"><h3>Solo · 改變去重決策</h3><p><strong>學員操作：</strong>複製乾淨表格，先保留全部疑似重複列算一次，再自行判斷並排除一組確認重複的列後重算；在旁註明你排除的來源編號。<br/><strong>預期結果：</strong>留下兩個不同總額與清楚的去重依據，不讓 AI 自動刪列。<br/><strong>快速檢查：</strong>第二個總額的差值等於被排除列的台幣金額。<br/><strong>卡住時：</strong>若不知道能否去重，保留該列並標「待財務確認」，不要猜。</p></section><figure data-kind="示意"><div class="prac-box" style="border-left-color:var(--c-a2);margin-top:16px">
+</div></figure><section data-kind="重點"><p>重點提醒
+四份模板：整理控制版＋驗加總＋名單比對＋文字轉表格。共同點——<strong>叫 AI 別算總額，總額你用 =SUM 驗。</strong>
+</p></section><section data-kind="步驟" data-label="1"><h3>Solo · 改變去重決策</h3><p><strong>學員操作：</strong>複製乾淨表格，先保留全部疑似重複列算一次，再自行判斷並排除一組確認重複的列後重算；在旁註明你排除的來源編號。<br/><strong>預期結果：</strong>留下兩個不同總額與清楚的去重依據，不讓 AI 自動刪列。<br/><strong>快速檢查：</strong>第二個總額的差值等於被排除列的台幣金額。<br/><strong>卡住時：</strong>若不知道能否去重，保留該列並標「待財務確認」，不要猜。</p></section><figure data-kind="示意"><div class="prac-box" style="border-left-color:var(--c-a2);margin-top:16px">
 <div class="prac-box-label">最低完成線</div>
 <div class="prac-box-text"><strong>現在應該留下：</strong>保留全部疑似重複列與排除一組後的兩種去重情境。<br/><strong>若沒看到：</strong>確認兩次公式計算都已完成並註明排除來源編號。<br/><strong>通過標準：</strong>兩個總額都來自試算表公式，差值等於被排除列金額。</div>
 </div></figure><figure data-kind="示意"><div class="prac-box" style="border-left-color:var(--c-a3);margin-top:16px">
