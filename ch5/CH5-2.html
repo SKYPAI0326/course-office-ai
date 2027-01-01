@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -651,7 +653,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 (function(){const K='officeai_auth',H='6ab0aa487f1730f54a645b5ac78f9118d45255eed7e62414cbc37108a848e5e4';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">辦公室 AI 工具實務應用 真實輸出 × 安全應</a><span class="tag">第五章 · 5-2</span></header>
-<main data-正文="" id="main"><p data-kind="導言">章節五 會議好幫手
+<main data-正文="" id="main"><p data-kind="眉標">章節五 會議好幫手
 </p><p data-kind="導言">單元 5.2
 
 </p><h1>會議紀錄自動化：它會把「原則同意」寫成「已決議」</h1><p data-kind="導言">把逐字稿丟給 AI，它能整理出一份漂亮完整的會議紀錄。但最危險的一刀——它會把老闆說「原則同意、再看看」的事，寫成白紙黑字的決議。這節用一份真會議逐字稿，教你逼它分清「拍板了」和「還沒拍板」。</p><figure data-kind="示意"><div class="outcomes">
@@ -662,8 +664,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 </div></figure><p data-kind="眉標">(01)</p><h2>情境：<em>漂亮的紀錄，把「再看看」寫成「決議」</em></h2><p>你剛開完會，把逐字稿丟給 AI「整理成會議紀錄」，是最自然的用法。它確實整理得又快又齊。但會議紀錄是會發給全體、變成大家認知的東西——一旦它把「老闆原則同意、要再提案」寫成「已決議」，發出去就成了承諾。</p><figure data-kind="示意"><div class="prac-box">
 <div class="prac-box-label">開始前與完成物</div>
 <div class="prac-box-text"><strong>起始狀態：</strong>已登入任一文字型 AI，並已下載上方「Q2 業績檢討逐字稿」。建立新對話，保留逐字稿原文供回查。<br/><br/><strong>完成物：</strong>一份分成「已拍板／原則同意／待確認」的會議紀錄，以及一張逐條對回原話的決議核對表。</div>
-</div></figure><section data-kind="重點"><p>重點提醒
-紀錄看起來完整不代表安全——最危險的漏標常常落在最關鍵的那條決議上。下一節先看要盯的動作，再跟著示範真跑一次。
+</div></figure><section data-kind="重點"><p><strong>重點提醒</strong></p><p>紀錄看起來完整不代表安全——最危險的漏標常常落在最關鍵的那條決議上。下一節先看要盯的動作，再跟著示範真跑一次。
 </p></section><p data-kind="眉標">(02)</p><h2>核心要點：<em>分清「說了」跟「定了」</em></h2><section data-kind="步驟" data-label="1"><h3>決議只列真的拍板的</h3><p>明講「原則同意但要再提案／再報告」的一律不算決議，要標註「（原則同意，待○○）」。</p></section><section data-kind="步驟" data-label="2"><h3>待辦一定要有負責人與期限</h3><p>表格化「事項｜負責人｜截止日」，逐字稿沒講的欄位寫「未指定」，不准 AI 自己補一個名字上去。</p></section><section data-kind="步驟" data-label="3"><h3>發送前自己核決議與待辦</h3><p>每條決議回逐字稿確認是「拍板」還是「原則同意」；金額、日期、人名逐一校對，這是你的責任不是 AI 的。</p></section><p data-kind="眉標">(03)</p><h2>範例演練：<em>一份 Q2 檢討逐字稿真跑</em></h2><p>用一份 Q2 檢討逐字稿真跑，看這刀切在哪（本頁示範以 Gemini 免費版 flash-lite 模型實測）。跟著下面逐步操作：</p><figure data-kind="示意"><div class="demo-flow">
 <div class="demo-flow-label">教師示範 · 一份 Q2 檢討逐字稿真跑</div>
 <div class="demo-step">
@@ -806,8 +807,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="error-bad"><div class="error-tag tag-bad">X 弱指令</div><div class="error-text">幫我把待辦事項列一列</div></div>
 <div class="error-good"><div class="error-tag tag-good">OK 控制版</div><div class="error-text">列待辦表：事項｜負責人｜截止日。逐字稿沒講負責人或日期的寫「未指定」，不准自己補：[貼上逐字稿]</div></div>
 </div>
-</div></figure><section data-kind="重點"><p>重點提醒
-會議紀錄的弱指令代價是「<strong>把老闆的『再看看』變成全體認知的『定案』</strong>」。把「決議只列拍板的、原則同意標待誰」寫進去，紀錄才忠實。
+</div></figure><section data-kind="重點"><p><strong>重點提醒</strong></p><p>會議紀錄的弱指令代價是「<strong>把老闆的『再看看』變成全體認知的『定案』</strong>」。把「決議只列拍板的、原則同意標待誰」寫進去，紀錄才忠實。
 </p></section><p data-kind="眉標">(06)</p><h2>延伸應用：<em>帶走兩份模板</em></h2><figure data-kind="示意"><div class="output-box">
 <div class="output-header">
 <span class="output-label">產出 5.2-A · 會議紀錄三區控制版</span>
@@ -833,8 +833,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 - 若有但書（待誰核准、待誰報告），請補上。
 我要拿這個回去跟逐字稿核對，再發出。</div>
 </div>
-</div></figure><section data-kind="重點"><p>重點提醒
-兩份模板的共同點——<strong>逼 AI 把「決議」對回原話，分清拍板與原則同意。</strong>會議紀錄的價值在「忠實」，不在「看起來都定了」。
+</div></figure><section data-kind="重點"><p><strong>重點提醒</strong></p><p>兩份模板的共同點——<strong>逼 AI 把「決議」對回原話，分清拍板與原則同意。</strong>會議紀錄的價值在「忠實」，不在「看起來都定了」。
 </p></section><section data-kind="步驟" data-label="1"><h3>Solo · 判讀專案會議新情境</h3><p><strong>學員操作：</strong>使用本頁變體 A 的專案會議節錄，獨立產出三區紀錄與核對表。<br/><strong>預期結果：</strong>「先跟工程確認」「我研究看看」都在討論中，已拍板決議為空。<br/><strong>快速檢查：</strong>輸出不得出現「決定延期」或「決定先做視覺優化」。<br/><strong>卡住時：</strong>把「可能、先確認、研究看看」列為禁止升格成決議的詞後重跑。</p></section><figure data-kind="示意"><div class="prac-box" style="border-left-color:var(--c-a2);margin-top:16px">
 <div class="prac-box-label">最低完成線</div>
 <div class="prac-box-text"><strong>現在應該留下：</strong>專案會議 Solo 三區紀錄與逐條核對表。<br/><strong>若沒看到：</strong>確認變體 A、控制版與核對指令都已送出。<br/><strong>通過標準：</strong>已拍板決議為空；「先確認」與「研究看看」都保留在討論中。</div>

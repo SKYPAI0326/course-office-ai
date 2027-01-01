@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -651,7 +653,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 (function(){const K='officeai_auth',H='6ab0aa487f1730f54a645b5ac78f9118d45255eed7e62414cbc37108a848e5e4';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">辦公室 AI 工具實務應用 真實輸出 × 安全應</a><span class="tag">第五章 · 5-3</span></header>
-<main data-正文="" id="main"><p data-kind="導言">章節五 會議好幫手
+<main data-正文="" id="main"><p data-kind="眉標">章節五 會議好幫手
 </p><p data-kind="導言">單元 5.3
 
 </p><h1>行政任務優化：郵件寫得體，細節它替你填</h1><p data-kind="導言">開會通知、通知郵件、會後總結這類行政文書，AI 寫得又快又得體。但它會把你沒明確給的細節——時間、地點、連結、回覆期限——用「看起來合理」的方式填滿。這節教你把沒給的逼成〔待填〕，別讓同仁照一個 AI 編的細節行動。</p><figure data-kind="示意"><div class="outcomes">
@@ -659,8 +661,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="outcome-item"><div class="outcome-dot"></div><span>善用 AI 寫行政文書：格式、語氣、架構一次到位，省去打字</span></div>
 <div class="outcome-item"><div class="outcome-dot"></div><span>看穿它的<strong>合理填充</strong>：沒給的時間／連結／回覆期限，它會補一個像真的</span></div>
 <div class="outcome-item"><div class="outcome-dot"></div><span>帶走「行政文書控制版」＋寄出前的事實核對</span></div>
-</div></figure><p data-kind="眉標">(01)</p><h2>情境：<em>得體的郵件，細節是它填的</em></h2><p>你剛開完會要發下次的開會通知，丟給 AI「根據這次會議寫一封通知」最省事。它寫得格式工整、語氣得體。</p><figure data-kind="示意"><div class="prac-box"><div class="prac-box-label">開始前與完成物</div><div class="prac-box-text"><strong>起始狀態：</strong>準備 5.2 的 Q2 逐字稿與會議紀錄，另開文字型 AI 新對話。<br/><br/><strong>完成物：</strong>一封未知資訊全部標〔待填〕、人工補值並核對完成的下次會議通知。</div></div></figure><section data-kind="重點"><p>重點提醒
-通知裡的時間、地點、連結、回覆期限，只要你沒講清楚，它就會補一個「看起來理所當然」的。下一節先看要盯的動作，再跟著示範真跑一次。
+</div></figure><p data-kind="眉標">(01)</p><h2>情境：<em>得體的郵件，細節是它填的</em></h2><p>你剛開完會要發下次的開會通知，丟給 AI「根據這次會議寫一封通知」最省事。它寫得格式工整、語氣得體。</p><figure data-kind="示意"><div class="prac-box"><div class="prac-box-label">開始前與完成物</div><div class="prac-box-text"><strong>起始狀態：</strong>準備 5.2 的 Q2 逐字稿與會議紀錄，另開文字型 AI 新對話。<br/><br/><strong>完成物：</strong>一封未知資訊全部標〔待填〕、人工補值並核對完成的下次會議通知。</div></div></figure><section data-kind="重點"><p><strong>重點提醒</strong></p><p>通知裡的時間、地點、連結、回覆期限，只要你沒講清楚，它就會補一個「看起來理所當然」的。下一節先看要盯的動作，再跟著示範真跑一次。
 </p></section><p data-kind="眉標">(02)</p><h2>核心要點：<em>沒給的細節，標〔待填〕</em></h2><section data-kind="步驟" data-label="1"><h3>時間、連結、期限沒明確給的，一律〔待填〕</h3><p>不准 AI 自己編或推斷一個「看起來理所當然」的時間或連結——沒人定過的事，不能讓一群人照著做。</p></section><section data-kind="步驟" data-label="2"><h3>進度狀態照你寫的，不准升級</h3><p>「進行中」不能被寫成「已完成」、「規劃中」不能被寫成「已上線」——狀態是事實，不是文筆潤飾的對象。</p></section><section data-kind="步驟" data-label="3"><h3>寄出前自己核對細節</h3><p>時間、地點、連結是你確認過的，還是 AI 推的？〔待填〕的地方都補上了嗎？這是寄出前最後一道關卡。</p></section><p data-kind="眉標">(03)</p><h2>範例演練：<em>草擬下次開會通知真跑</em></h2><p>用上一節的 Q2 檢討逐字稿真跑，看它補了什麼（本頁示範以 Gemini 免費版 flash-lite 模型實測）。跟著下面逐步操作：</p><figure data-kind="示意"><div class="demo-flow">
 <div class="demo-flow-label">教師示範 · 草擬下次開會通知真跑</div>
 <div class="demo-step">
@@ -767,8 +768,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="error-bad"><div class="error-tag tag-bad">X 弱指令</div><div class="error-text">把這幾項進度寫成週報總結</div></div>
 <div class="error-good"><div class="error-tag tag-good">OK 控制版</div><div class="error-text">整理成總結，狀態照我寫的（完成/進行中/待辦）不准升級，沒講的進展不要補：[貼上進度]</div></div>
 </div>
-</div></figure><section data-kind="重點"><p>重點提醒
-行政文書的弱指令代價是「<strong>一封得體的信，藏著一個沒人定過的日期</strong>」。把「沒給的標〔待填〕、狀態不准升級」寫進去，發出去才不會誤導一群人。
+</div></figure><section data-kind="重點"><p><strong>重點提醒</strong></p><p>行政文書的弱指令代價是「<strong>一封得體的信，藏著一個沒人定過的日期</strong>」。把「沒給的標〔待填〕、狀態不准升級」寫進去，發出去才不會誤導一群人。
 </p></section><p data-kind="眉標">(06)</p><h2>延伸應用：<em>帶走模板</em></h2><figure data-kind="示意"><div class="output-box">
 <div class="output-header">
 <span class="output-label">產出 5.3-A · 行政文書控制版</span>

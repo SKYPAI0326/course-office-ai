@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -556,7 +558,6 @@ figure[data-kind="示意"] .stat,figure[data-kind="互動"] .stat{display:flex;f
 figure[data-kind="示意"] .stat+.stat,figure[data-kind="互動"] .stat+.stat{border-left:1px solid var(--c-border);padding-left:24px}
 figure[data-kind="示意"] .stat-num,figure[data-kind="互動"] .stat-num{font-family:'Shippori Mincho',serif;font-size:1.55rem;font-weight:700;color:var(--c-heading)}
 figure[data-kind="示意"] .stat-lbl,figure[data-kind="互動"] .stat-lbl{font-size:.73rem;color:var(--c-muted)}
-figure[data-kind="示意"] .tools-label,figure[data-kind="互動"] .tools-label{font-size:.75rem;color:var(--c-main);font-weight:500;letter-spacing:.5px;white-space:nowrap}
 figure[data-kind="示意"] .tools-divider,figure[data-kind="互動"] .tools-divider{width:1px;height:16px;background:var(--c-border)}
 figure[data-kind="示意"] .tool-chip,figure[data-kind="互動"] .tool-chip{font-size:.75rem;color:var(--c-muted);background:var(--c-card);border:1px solid var(--c-border);padding:4px 12px;border-radius:99px}
 figure[data-kind="示意"] .progress-bar-wrap,figure[data-kind="互動"] .progress-bar-wrap{display:flex;align-items:center;gap:14px;margin-bottom:36px;padding:17px 20px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius)}
@@ -689,7 +690,7 @@ figure[data-kind="示意"] .next-card-arrow,figure[data-kind="互動"] .next-car
 <div class="challenge-label">30 天挑戰</div>
 <div class="challenge-text">課程結束後，找一個每週至少出現一次的工作任務，連續 30 天都用 AI 輔助完成——不需要完美，只需要持續。30 天後你會發現習慣已經形成。</div>
 </div>
-</div></figure><figure data-kind="示意"><div class="tools-label">使用工具</div></figure><figure data-kind="示意"><div class="tools-divider"></div></figure><figure data-kind="示意"><div class="tool-chip">Gemini</div></figure><figure data-kind="示意"><div class="tool-chip">Gemini Notebook（原 NotebookLM）</div></figure><figure data-kind="示意"><div class="tool-chip">Gemini Skills</div></figure><figure data-kind="示意"><div class="tool-chip">Google 文件</div></figure><figure data-kind="示意"><div class="tool-chip">Google 簡報</div></figure><section data-kind="重點"><p>以免費帳號每本 50 筆來源為課程基準</p></section><figure data-kind="互動" data-value="index.html#1"><div class="progress-bar-wrap">
+</div></figure><p data-kind="眉標">使用工具</p><figure data-kind="示意"><div class="tools-divider"></div></figure><figure data-kind="示意"><div class="tool-chip">Gemini</div></figure><figure data-kind="示意"><div class="tool-chip">Gemini Notebook（原 NotebookLM）</div></figure><figure data-kind="示意"><div class="tool-chip">Gemini Skills</div></figure><figure data-kind="示意"><div class="tool-chip">Google 文件</div></figure><figure data-kind="示意"><div class="tool-chip">Google 簡報</div></figure><section data-kind="重點"><p>以免費帳號每本 50 筆來源為課程基準</p></section><figure data-kind="互動" data-value="index.html#1"><div class="progress-bar-wrap">
 <div class="prog-label">整體進度</div>
 <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
 <div class="prog-pct" id="prog-pct">0 / 19</div>
